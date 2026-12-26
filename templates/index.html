@@ -1,66 +1,204 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
-    <title>AI Job Analyzer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHunter AI | Analizador de empleos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1e293b;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #173b68;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .job {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 15px 0;
+        }
+
+        .job:last-child {
+            border-bottom: none;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .skills li {
+            background: #e0ecff;
+            color: #1d4ed8;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 13px;
+        }
+
+        .empty {
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            padding: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
-<h1>AI Job Analyzer</h1>
+<div class="container">
 
-<form method="POST">
+    <h1>JobHunter AI</h1>
+    <p class="subtitle">
+        Analizador de ofertas laborales y habilidades tecnológicas demandadas.
+    </p>
 
-<textarea name="description" rows="10" cols="60"
-placeholder="Pega aquí la descripción del trabajo"></textarea>
+    <section class="card">
+        <h2>Analizar descripción de empleo</h2>
 
-<br><br>
+        <form method="POST">
+            <textarea
+                name="description"
+                placeholder="Pega aquí la descripción del trabajo..."
+                required
+            ></textarea>
 
-<button type="submit">Analizar</button>
+            <button type="submit">Analizar habilidades</button>
+        </form>
+    </section>
 
-</form>
 
-<h2>Habilidades detectadas</h2>
+    {% if skills %}
+    <section class="results">
+        <h2>Habilidades detectadas</h2>
 
-<ul>
-{% for skill in skills %}
-<li>{{ skill }}</li>
-{% endfor %}
-</ul>
+        <h3>Habilidades de ciberseguridad</h3>
+        {% if cybersecurity_skills %}
+            <div class="skills">
+                {% for skill in cybersecurity_skills %}
+                    <span class="skill">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No se detectaron habilidades específicas de ciberseguridad.</p>
+        {% endif %}
 
-<h2>Empleos encontrados</h2>
+        <h3>Habilidades generales</h3>
+        {% if general_skills %}
+            <div class="skills">
+                {% for skill in general_skills %}
+                    <span class="skill">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No se detectaron habilidades generales.</p>
+        {% endif %}
+    </section>
+    {% endif %}
 
-<ul>
-{% for job in jobs %}
 
-<li>
+    <section class="card">
+        <h2>Ofertas de empleo encontradas</h2>
 
-<strong>{{ job.title }}</strong>
+        {% for job in jobs %}
+            <div class="job">
+                <strong>{{ job.title }}</strong>
 
-<br>
+                {% if job.skills %}
+                    <ul class="skills">
+                        {% for skill in job.skills %}
+                            <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="empty">No se detectaron habilidades.</p>
+                {% endif %}
+            </div>
+        {% else %}
+            <p class="empty">No hay ofertas disponibles en este momento.</p>
+        {% endfor %}
+    </section>
 
-Skills detectadas:
+    <section class="card">
+        <h2>Habilidades más demandadas</h2>
 
-<ul>
-{% for skill in job.skills %}
-<li>{{ skill }}</li>
-{% endfor %}
-</ul>
+        {% if top_skills %}
+            <ol>
+                {% for skill, count in top_skills %}
+                    <li>{{ skill }} — {{ count }} menciones</li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <p class="empty">No hay estadísticas disponibles.</p>
+        {% endif %}
+    </section>
 
-</li>
+    <footer>
+        JobHunter AI · Proyecto personal de Python y Flask
+    </footer>
 
-<br>
-
-{% endfor %}
-</ul>
-
-<h2>Top habilidades mas demandadas</h2>
-
-<ol>
-{% for skills, count in top_skills %}
-<li>{{ skills }} ({{ count }})</li>
-{% endfor %}
-</ol>
+</div>
 
 </body>
 </html>

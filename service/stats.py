@@ -1,15 +1,23 @@
+
 from collections import Counter
 
-def count_skills(jobs):
 
-    all_skills = []
+def count_skills(jobs, limit=10):
+    skill_counter = Counter()
 
     for job in jobs:
-        for skill in job["skills"]:
-            all_skills.append(skill)
+        if not isinstance(job, dict):
+            continue
 
-    counter = Counter(all_skills)
+        skills = job.get("skills", [])
 
-    top_skills = counter.most_common(10)
+        if not isinstance(skills, list):
+            continue
 
-    return top_skills
+        skill_counter.update(
+            skill.lower()
+            for skill in skills
+            if isinstance(skill, str) and skill.strip()
+        )
+
+    return skill_counter.most_common(limit)

@@ -1,30 +1,31 @@
+
+from pathlib import Path
 import sqlite3
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+DB_PATH = DATA_DIR / "jobs.db"
+
+
+def get_connection():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    return sqlite3.connect(DB_PATH)
+
+
 def init_db():
+    with get_connection() as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS jobs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                date TEXT NOT NULL
+            )
+        """)
 
-    conn = sqlite3.connect("jobs.db")
-    cursor = conn.cursor()
-
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS jobs (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT,
-        date TEXT
-    )
-    """)
-
-    conn.commit()
-    conn.close()
 
 def save_job(title):
-
-    conn = sqlite3.connect("jobs.db")
-    cursor = conn.cursor()
-
-    cursor.execute(
-        "INSERT INTO jobs (title, date) VALUES (?, datetime('now'))",
-        (title,)
-    )
-
-    conn.commit()
-    conn.close()
+    with get_connection() as conn:
+        conn.execute(
+            "INSERT INTO jobs (title, date) VALUES (?, datetime('now'))",
+            (title,)
+        )
