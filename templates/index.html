@@ -43,13 +43,18 @@
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
         }
 
-        textarea {
+        textarea,
+        select {
             width: 100%;
-            min-height: 130px;
             padding: 12px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             font-family: inherit;
+            background: white;
+        }
+
+        textarea {
+            min-height: 130px;
             resize: vertical;
         }
 
@@ -67,13 +72,47 @@
             background: #1d4ed8;
         }
 
+        .secondary-button {
+            background: #64748b;
+            text-decoration: none;
+            display: inline-block;
+            padding: 11px 20px;
+            border-radius: 7px;
+            color: white;
+            margin-top: 12px;
+        }
+
         .job {
             border-bottom: 1px solid #e2e8f0;
-            padding: 15px 0;
+            padding: 18px 0;
         }
 
         .job:last-child {
             border-bottom: none;
+        }
+
+        .job-title {
+            font-size: 17px;
+            color: #173b68;
+        }
+
+        .job-info {
+            color: #64748b;
+            font-size: 14px;
+            margin: 7px 0;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 7px;
         }
 
         .skills {
@@ -84,7 +123,8 @@
             list-style: none;
         }
 
-        .skills li {
+        .skills li,
+        .skill {
             background: #e0ecff;
             color: #1d4ed8;
             padding: 5px 10px;
@@ -92,8 +132,35 @@
             font-size: 13px;
         }
 
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 5px 9px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin: 3px;
+        }
+
+        .category {
+            color: #047857;
+            font-weight: bold;
+        }
+
         .empty {
             color: #64748b;
+        }
+
+        .job-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .job-link:hover {
+            text-decoration: underline;
         }
 
         footer {
@@ -110,8 +177,9 @@
 <div class="container">
 
     <h1>JobHunter AI</h1>
+
     <p class="subtitle">
-        Analizador de ofertas laborales y habilidades tecnológicas demandadas.
+        Buscador de oportunidades laborales y analizador de habilidades tecnológicas.
     </p>
 
     <section class="card">
@@ -128,12 +196,12 @@
         </form>
     </section>
 
-
     {% if skills %}
-    <section class="results">
+    <section class="card">
         <h2>Habilidades detectadas</h2>
 
         <h3>Habilidades de ciberseguridad</h3>
+
         {% if cybersecurity_skills %}
             <div class="skills">
                 {% for skill in cybersecurity_skills %}
@@ -141,10 +209,13 @@
                 {% endfor %}
             </div>
         {% else %}
-            <p>No se detectaron habilidades específicas de ciberseguridad.</p>
+            <p class="empty">
+                No se detectaron habilidades específicas de ciberseguridad.
+            </p>
         {% endif %}
 
         <h3>Habilidades generales</h3>
+
         {% if general_skills %}
             <div class="skills">
                 {% for skill in general_skills %}
@@ -152,20 +223,142 @@
                 {% endfor %}
             </div>
         {% else %}
-            <p>No se detectaron habilidades generales.</p>
+            <p class="empty">No se detectaron habilidades generales.</p>
         {% endif %}
     </section>
     {% endif %}
 
+    <section class="card">
+        <h2>Filtros de búsqueda</h2>
+
+        <form method="GET" action="/">
+            <div class="filters">
+
+                <div class="filter-group">
+                    <label for="category">Área profesional</label>
+
+                    <select name="category" id="category">
+                        <option value="Todas"
+                            {% if selected_category == "Todas" %}selected{% endif %}>
+                            Todas
+                        </option>
+
+                        <option value="Ciberseguridad"
+                            {% if selected_category == "Ciberseguridad" %}selected{% endif %}>
+                            Ciberseguridad
+                        </option>
+
+                        <option value="General"
+                            {% if selected_category == "General" %}selected{% endif %}>
+                            General
+                        </option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="experience">Experiencia</label>
+
+                    <select name="experience" id="experience">
+                        <option value="Todas"
+                            {% if selected_experience == "Todas" %}selected{% endif %}>
+                            Todas
+                        </option>
+
+                        <option value="Junior"
+                            {% if selected_experience == "Junior" %}selected{% endif %}>
+                            Junior
+                        </option>
+
+                        <option value="Senior"
+                            {% if selected_experience == "Senior" %}selected{% endif %}>
+                            Senior
+                        </option>
+
+                        <option value="Sin experiencia"
+                            {% if selected_experience == "Sin experiencia" %}selected{% endif %}>
+                            Sin experiencia
+                        </option>
+
+                        <option value="Pasantía"
+                            {% if selected_experience == "Pasantía" %}selected{% endif %}>
+                            Pasantía
+                        </option>
+
+                        <option value="No especificado"
+                            {% if selected_experience == "No especificado" %}selected{% endif %}>
+                            No especificado
+                        </option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="opportunity_type">Tipo de oportunidad</label>
+
+                    <select name="opportunity_type" id="opportunity_type">
+                        <option value="Todos"
+                            {% if selected_type == "Todos" %}selected{% endif %}>
+                            Todos
+                        </option>
+
+                        <option value="Empleo"
+                            {% if selected_type == "Empleo" %}selected{% endif %}>
+                            Empleo
+                        </option>
+
+                        <option value="Pasantía"
+                            {% if selected_type == "Pasantía" %}selected{% endif %}>
+                            Pasantía
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">Aplicar filtros</button>
+
+            <a href="/" class="secondary-button">Limpiar filtros</a>
+        </form>
+    </section>
 
     <section class="card">
         <h2>Ofertas de empleo encontradas</h2>
 
+        <p class="job-info">
+            Mostrando {{ filtered_count }} de {{ total_jobs }} ofertas consultadas.
+        </p>
+
         {% for job in jobs %}
             <div class="job">
-                <strong>{{ job.title }}</strong>
+
+                <div class="job-title">
+                    <strong>{{ job.title }}</strong>
+                </div>
+
+                <p class="job-info">
+                    Empresa: {{ job.company }} |
+                    Ubicación: {{ job.location }}
+                </p>
+
+                <p class="job-info">
+                    Área:
+                    <span class="category">{{ job.category }}</span>
+                    |
+                    Experiencia: {{ job.experience }}
+                    |
+                    Tipo: {{ job.opportunity_type }}
+                </p>
+
+                {% if job.tags %}
+                    <div>
+                        {% for tag in job.tags %}
+                            <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
 
                 {% if job.skills %}
+                    <p><strong>Habilidades detectadas:</strong></p>
+
                     <ul class="skills">
                         {% for skill in job.skills %}
                             <li>{{ skill }}</li>
@@ -174,9 +367,23 @@
                 {% else %}
                     <p class="empty">No se detectaron habilidades.</p>
                 {% endif %}
+
+                {% if job.url %}
+                    <a
+                        href="{{ job.url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="job-link"
+                    >
+                        Ver oferta original →
+                    </a>
+                {% endif %}
+
             </div>
         {% else %}
-            <p class="empty">No hay ofertas disponibles en este momento.</p>
+            <p class="empty">
+                No se encontraron ofertas con los filtros seleccionados.
+            </p>
         {% endfor %}
     </section>
 

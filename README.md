@@ -1,22 +1,45 @@
 
 # JobHunter AI
 
-**JobHunter AI** es una aplicación desarrollada en Python que recopila ofertas laborales remotas y analiza sus descripciones para identificar habilidades tecnológicas demandadas.
+**JobHunter AI** es una aplicación desarrollada en Python que recopila ofertas laborales remotas, analiza sus descripciones y clasifica las oportunidades según el área profesional, nivel de experiencia y tipo de empleo.
 
-El proyecto incluye un analizador de habilidades orientado a diferentes áreas tecnológicas, con especial atención a la ciberseguridad.
+El proyecto está especialmente orientado a identificar oportunidades relacionadas con **ciberseguridad**, incluyendo puestos junior y pasantías.
 
 ## Características principales
 
-- Recopilación de ofertas laborales mediante la API de RemoteOK.
-- Análisis automático de descripciones de empleo.
+### Recopilación de ofertas
+- Consulta de ofertas laborales mediante la API de RemoteOK.
+- Obtención de información sobre empresas, ubicación, etiquetas y enlaces originales.
+- Límite configurable de ofertas consultadas.
+
+### Análisis y clasificación
 - Detección de habilidades mediante coincidencia de palabras clave.
-- Clasificación de habilidades en dos categorías:
+- Identificación de tecnologías y conocimientos relacionados con ciberseguridad.
+- Clasificación de ofertas en:
   - Ciberseguridad.
-  - Habilidades generales.
+  - Área general.
+- Clasificación del nivel de experiencia:
+  - Junior.
+  - Senior.
+  - Sin experiencia.
+  - Pasantía.
+  - No especificado.
+- Identificación del tipo de oportunidad:
+  - Empleo.
+  - Pasantía.
+
+### Dashboard web
+- Interfaz desarrollada con Flask, HTML y CSS.
+- Filtros combinables por área profesional, experiencia y tipo de oportunidad.
+- Contador de ofertas encontradas.
+- Visualización de habilidades detectadas.
+- Enlaces para consultar las publicaciones originales.
 - Estadísticas de las habilidades más demandadas.
-- Dashboard web desarrollado con Flask.
-- Sistema de consultas periódicas de ofertas mediante Schedule.
-- Base de datos SQLite para preparar el almacenamiento de ofertas.
+- Analizador manual de descripciones laborales.
+
+### Automatización
+- Consultas periódicas de ofertas mediante Schedule.
+- Sistema de consultas ejecutable desde la terminal.
 
 ## Tecnologías utilizadas
 
@@ -25,8 +48,8 @@ El proyecto incluye un analizador de habilidades orientado a diferentes áreas t
 | Python | Lenguaje principal |
 | Flask | Aplicación web |
 | SQLite | Base de datos |
-| Requests | Consulta de ofertas laborales |
-| Schedule | Programación de consultas periódicas |
+| Requests | Consumo de APIs |
+| Schedule | Consultas periódicas |
 | HTML y CSS | Interfaz web |
 | Git y GitHub | Control de versiones |
 
@@ -93,13 +116,13 @@ pip install -r requirements.txt
 
 ## Ejecución
 
-Para iniciar el dashboard web:
+Para iniciar el dashboard:
 
 ```powershell
 python app.py
 ```
 
-Abre el navegador en:
+Abrir en el navegador:
 
 ```text
 http://127.0.0.1:5000
@@ -147,14 +170,26 @@ La clasificación se realiza mediante coincidencia de palabras clave. No utiliza
 ## Alcance y limitaciones
 
 - Las ofertas se obtienen de RemoteOK.
+- La aplicación consulta hasta 100 ofertas por petición de forma predeterminada.
 - La disponibilidad y cantidad de ofertas dependen de la API externa.
-- La detección de habilidades depende de las palabras clave configuradas.
+- La clasificación depende de las palabras clave configuradas y puede presentar falsos positivos o negativos.
+- La categoría de experiencia puede aparecer como "No especificado" cuando la publicación no proporciona información suficiente.
+- No todas las ofertas remotas garantizan que acepten candidatos desde Ecuador.
 - El sistema de alertas imprime resultados, pero todavía no envía notificaciones por correo electrónico.
 - La base de datos SQLite se inicializa, pero el almacenamiento automático y la detección de ofertas duplicadas todavía no están integrados.
 
 ## Objetivo del proyecto
 
-Este proyecto forma parte de mi portafolio de desarrollo con Python. Su objetivo es practicar la automatización, el consumo de APIs, el análisis de información, el desarrollo web y la identificación de habilidades técnicas relevantes para el mercado laboral.
+Este proyecto forma parte de mi portafolio de Python y ciberseguridad.
+
+Su objetivo es desarrollar habilidades prácticas en:
+
+- Automatización con Python.
+- Consumo e integración de APIs.
+- Procesamiento y clasificación de información.
+- Desarrollo de aplicaciones web con Flask.
+- Análisis de habilidades técnicas.
+- Identificación de oportunidades laborales relacionadas con ciberseguridad.
 
 ## Autor
 
